@@ -1,0 +1,17 @@
+services:
+  fitness:
+    build: .
+    image: fitness-app:latest
+    ports:
+      - "8000:8000"
+    environment:
+      APP_PASSWORD: ${APP_PASSWORD:?Bitte APP_PASSWORD setzen (mindestens 8 Zeichen)}
+      TZ: Europe/Berlin
+    volumes:
+      - fitness-data:/data
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+
+volumes:
+  fitness-data:

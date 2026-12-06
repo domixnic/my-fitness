@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Heute{% endblock %}
+{% block content %}
+<h1>Heute</h1>
+<section class="card hero">
+<svg width="116" height="116" viewBox="0 0 116 116" role="img" aria-label="Recovery {{ d.recovery }} Prozent">
+<circle cx="58" cy="58" r="50" fill="none" stroke="#2B3338" stroke-width="11"/>
+<circle cx="58" cy="58" r="50" fill="none" stroke="#6EE7B7" stroke-width="11" stroke-linecap="round" stroke-dasharray="{{ (d.recovery * 3.14)|round|int }} 314" transform="rotate(-90 58 58)"/>
+<text x="58" y="67" text-anchor="middle" fill="#F2F4F5" font-size="27" font-weight="600">{{ d.recovery }}%</text>
+</svg>
+<div><div class="muted">Recovery</div><h2>{% if d.recovery >= 67 %}Gut erholt{% elif d.recovery >= 34 %}Mittel{% else %}Wenig erholt{% endif %}</h2></div>
+</section>
+<div class="grid">
+<div class="card"><div class="muted">Strain</div><div class="num">{{ d.strain|de }}</div><div class="muted">Ziel: {{ d.strain_target }}</div></div>
+<div class="card"><div class="muted">Schlaf</div><div class="num">{{ d.sleep_min|hm }}</div><div class="muted">Bedarf: {{ d.sleep_need_min|hm }}</div></div>
+<div class="card"><div class="muted">Body Battery</div><div class="num">{{ d.body_battery }}</div><div class="muted">von Garmin</div></div>
+<div class="card"><div class="muted">Kalorien gegessen</div><div class="num">{{ d.kcal }}</div><div class="muted">von {{ d.kcal_goal }} kcal</div></div>
+</div>
+<section class="card">
+<div class="muted">Journal</div>
+{% for key, label in items.items() %}
+<form method="post" action="/journal"><input type="hidden" name="item" value="{{ key }}">
+<button class="toggle" type="submit" aria-pressed="{{ 'true' if journal.get(key) else 'false' }}">{{ '✓ ' if journal.get(key) else '' }}{{ label }}</button></form>
+{% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Fitness{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+{% if sample %}<p class="banner">Beispieldaten: noch keine Garmin-Verbindung.</p>{% endif %}
+{% block content %}{% endblock %}
+</main>
+<nav>
+<a href="/" {% if active == 'heute' %}aria-current="page"{% endif %}>Heute</a>
+<a href="/aktivitaeten" {% if active == 'aktivitaeten' %}aria-current="page"{% endif %}>Aktivitäten</a>
+<a href="/plan" {% if active == 'plan' %}aria-current="page"{% endif %}>Plan</a>
+</nav>
+</body>
+</html>

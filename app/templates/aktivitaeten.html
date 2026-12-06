@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Aktivitäten{% endblock %}
+{% block content %}
+<h1>Aktivitäten</h1>
+{% for a in acts %}
+<article class="card">
+<div style="display:flex;justify-content:space-between"><h2>{{ a.sport }}</h2><span class="muted">{{ a.day.strftime('%d.%m.') }}</span></div>
+<p>{% if a.km %}{{ a.km|de }} km · {% endif %}{{ a.dur }}{% if a.pace %} · {{ a.pace }}{% endif %} · Ø Puls {{ a.hr }}</p>
+<div class="why">Strain {{ a.strain|de }}</div>
+</article>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Plan{% endblock %}
+{% block content %}
+<h1>Trainingsplan</h1>
+<form class="row card" method="get" action="/plan">
+<label>Renntag (Sonntag)<br><input type="date" name="datum" value="{{ race.isoformat() }}"></label>
+<label>Zielzeit<br><input type="text" name="ziel" value="{{ goal }}" inputmode="numeric" pattern="[0-9:]+"></label>
+<button type="submit">Plan erstellen</button>
+</form>
+{% if error %}<p class="err" role="alert">{{ error }}</p>{% endif %}
+<section class="card">
+<h2>Einschätzung</h2>
+<p>Aus deinem letzten Lauf wird eine Halbmarathonzeit von etwa {{ pred }} hochgerechnet. Dein Ziel {{ goal }} ({{ goal_pace }}/km) ist {{ gap }} % schneller: <strong>{{ verdict }}</strong>.</p>
+<p class="muted">Der Referenzlauf war ein lockeres Training, die Hochrechnung ist daher eher vorsichtig. Ein Testlauf nach etwa 6 Wochen gibt Klarheit.</p>
+</section>
+{% if p %}
+{% for w in p.weeks %}
+<details {% if loop.first %}open{% endif %}>
+<summary><strong>Woche {{ w.week }}</strong> ab {{ w.start.strftime('%d.%m.') }} · {{ w.kind }} · ca. {{ w.km }} km</summary>
+{% for t in w.why %}<p class="why">Warum: {{ t }}</p>{% endfor %}
+<ul>
+{% for d in w.days %}{% if d[2] != 'Pause' %}<li><strong>{{ d[0] }}</strong> {{ d[2] }}: {{ d[3] }}<br><span class="muted">{{ d[4] }}</span></li>{% endif %}{% endfor %}
+</ul>
+</details>
+{% endfor %}
+<p class="muted">Regeln: Sprünge beim langen Lauf höchstens 10 % (BJSM 2025), Tapering mit 41–60 % weniger Umfang (Meta-Analyse). Entlastungswochen und Höchstlänge sind übliche Praxis, nicht durch diese Studien belegt.</p>
+{% endif %}
+{% endblock %}
